@@ -1,7 +1,15 @@
 {
+  "private": true,
   "scripts": {
-    "dev:app": "npm run dev --workspace=app",
-    "dev:marketing": "npm run dev --workspace=marketing",
-    "dev": "concurrently \"npm run dev:app\" \"npm run dev:marketing\""
+    "dev:app": "npm --prefix apps/app run dev",
+    "dev:marketing": "npm --prefix apps/marketing run dev",
+    "dev": "concurrently --kill-others \"npm run dev:app\" \"npm run dev:marketing\"",
+    "build:app": "npm --prefix apps/app run build",
+    "build:marketing": "npm --prefix apps/marketing run build",
+    "lint:app": "npm --prefix apps/app run lint",
+    "lint:marketing": "npm --prefix apps/marketing run lint"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.7"
   }
 }
