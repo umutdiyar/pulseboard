@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { Check, Sparkles } from "lucide-react";
 
 const container = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
+} satisfies Variants;
 
 const item = {
   hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
@@ -17,7 +17,7 @@ const item = {
     filter: "blur(0px)",
     transition: { duration: 0.55, ease: "easeOut" },
   },
-};
+} satisfies Variants;
 
 export function Hero() {
   const appBase = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3001";
