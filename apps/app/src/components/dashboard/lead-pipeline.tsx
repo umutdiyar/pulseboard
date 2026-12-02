@@ -1,9 +1,13 @@
 "use client";
 
 import { leadPipeline } from "@/data/dashboard-data";
+import { useWorkspaceStore } from "@/store/workspace-store";
+import { getLeadStageMetrics } from "@/lib/selectors/dashboard-selectors";
 import { motion } from "framer-motion";
 
 export function LeadPipeline() {
+  const leads = useWorkspaceStore((state) => state.leads);
+  const pipeline = leadPipeline.map((item) => ({ ...item, ...getLeadStageMetrics(leads, item.label) }));
   return (
     <motion.section
       initial={{ opacity: 0, y: 14 }}
@@ -19,7 +23,7 @@ export function LeadPipeline() {
       </div>
 
       <div className="mt-6 space-y-4">
-        {leadPipeline.map((item) => (
+        {pipeline.map((item) => (
           <div key={item.label}>
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium text-slate-700">{item.label}</span>

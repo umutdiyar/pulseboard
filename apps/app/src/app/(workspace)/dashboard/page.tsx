@@ -5,12 +5,20 @@ import { SprintOverview } from "@/components/dashboard/sprint-overview";
 import { LeadPipeline } from "@/components/dashboard/lead-pipeline";
 import { RecentTasks } from "@/components/dashboard/recent-tasks";
 import { ActivityFeed } from "@/components/dashboard/activity-feed";
+import { useWorkspaceStore } from "@/store/workspace-store";
+import { getDashboardCounts } from "@/lib/selectors/dashboard-selectors";
 import { metricCards } from "@/data/dashboard-data";
 import { useRequireAuth } from "@/lib/auth/auth-guard";
 import { useAuthStore } from "@/store/auth-store";
 
 export default function DashboardPage() {
   const { canRenderProtected } = useRequireAuth("/login");
+  const projects = useWorkspaceStore((state) => state.projects);
+  const tasks = useWorkspaceStore((state) => state.tasks);
+  const leads = useWorkspaceStore((state) => state.leads);
+  const members = useWorkspaceStore((state) => state.members);
+  const counts = getDashboardCounts({ projects, tasks, leads, members });
+  const totals = [projects.length, tasks.length, leads.length, members.length];
   const user = useAuthStore((state) => state.user);
   const workspace = useAuthStore((state) => state.workspace);
 
@@ -53,9 +61,9 @@ export default function DashboardPage() {
           <MetricCard
             key={metric.title}
             title={metric.title}
-            value={metric.value}
-            change={metric.change}
-            description={metric.description}
+            value={String(counts[index])}
+            change={`${totals[index] ? Math.round(counts[index] / totals[index] * 100) : 0}%`}
+            description="Mevcut toplam içindeki pay"
             icon={metric.icon}
             delay={index * 0.05}
           />

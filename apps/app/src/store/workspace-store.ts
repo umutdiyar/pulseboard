@@ -2,6 +2,8 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useAuthStore } from "./auth-store";
+import { memberSchema, taskSchema, leadSchema } from "@/schemas/create-schemas";
 
 import { leads as initialLeads } from "@/data/leads-data";
 import { projects as initialProjects } from "@/data/projects-data";
@@ -67,7 +69,7 @@ function createActivity(input: Omit<Activity, "id" | "createdAt">): Activity {
 
 export const useWorkspaceStore = create<WorkspaceState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       projects: initialProjects,
       tasks: initialTasks,
       leads: initialLeads,
@@ -83,7 +85,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         };
 
         const activity = createActivity({
-          actorName: "Umut Diyar",
+          actorName: useAuthStore.getState().user?.name ?? "Admin User",
           action: "created",
           entityType: "project",
           entityId: project.id,
@@ -108,7 +110,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         };
 
         const activity = createActivity({
-          actorName: "Umut Diyar",
+          actorName: useAuthStore.getState().user?.name ?? "Admin User",
           action: "created",
           entityType: "task",
           entityId: task.id,
@@ -143,7 +145,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         };
 
         const activity = createActivity({
-          actorName: "Umut Diyar",
+          actorName: useAuthStore.getState().user?.name ?? "Admin User",
           action: "created",
           entityType: "lead",
           entityId: lead.id,
@@ -162,6 +164,12 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       inviteMember: (input) => {
+        const parsed = memberSchema.pick({ email: true, role: true }).parse(input);
+        const email = parsed.email.toLowerCase();
+        if (get().members.some((member) => member.email.trim().toLowerCase() === email)) {
+          throw new Error("Bu e-posta zaten çalışma alanında kayıtlı.");
+        }
+        input = { ...parsed, email };
         const nameFromEmail =
           input.email.split("@")[0]?.replace(/[._-]/g, " ") ?? "Yeni Üye";
 
@@ -175,7 +183,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         };
 
         const activity = createActivity({
-          actorName: "Umut Diyar",
+          actorName: useAuthStore.getState().user?.name ?? "Admin User",
           action: "invited",
           entityType: "member",
           entityId: member.id,
@@ -194,6 +202,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       moveTask: (taskId, status) => {
+        if (!taskSchema.shape.status.safeParse(status).success) return;
         set((state) => {
           const task = state.tasks.find((item) => item.id === taskId);
 
@@ -208,7 +217,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           const previousStatus = task.status;
 
           const activity = createActivity({
-            actorName: "Umut Diyar",
+            actorName: useAuthStore.getState().user?.name ?? "Admin User",
             action: "status_changed",
             entityType: "task",
             entityId: task.id,
@@ -239,6 +248,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       moveLead: (leadId, stage) => {
+        if (!leadSchema.shape.stage.safeParse(stage).success) return;
         set((state) => {
           const lead = state.leads.find((item) => item.id === leadId);
 
@@ -253,7 +263,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           const previousStage = lead.stage;
 
           const activity = createActivity({
-            actorName: "Umut Diyar",
+            actorName: useAuthStore.getState().user?.name ?? "Admin User",
             action: "status_changed",
             entityType: "lead",
             entityId: lead.id,
