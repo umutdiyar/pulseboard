@@ -37,7 +37,7 @@ function ProjectsPageContent() {
   const openModal = useModalStore((state) => state.openModal);
   const projects = useWorkspaceStore((state) => state.projects);
 
-  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters();
+  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters(["q","status","owner"]);
 
   const search = getFilter("q");
   const status = getFilter("status");

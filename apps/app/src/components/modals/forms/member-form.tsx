@@ -112,6 +112,7 @@ export function MemberForm() {
               <SelectItem value="Admin">Yönetici</SelectItem>
             </SelectContent>
           </Select>
+          <FormFieldError message={errors.role?.message} />
         </div>
       </div>
 

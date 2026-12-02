@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-export function useQueryFilters() {
+export function useQueryFilters(filterKeys: readonly string[]) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -46,13 +46,16 @@ export function useQueryFilters() {
   }
 
   function clearFilters() {
-    router.replace(pathname, {
+    const params = new URLSearchParams(searchParams.toString());
+    filterKeys.forEach((key) => params.delete(key));
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
       scroll: false,
     });
   }
 
   function hasFilters() {
-    return searchParams.size > 0;
+    return filterKeys.some((key) => searchParams.has(key));
   }
 
   return {

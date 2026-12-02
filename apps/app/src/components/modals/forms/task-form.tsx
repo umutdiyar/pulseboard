@@ -110,6 +110,7 @@ export function TaskForm() {
           className="min-h-28 resize-none rounded-2xl border-slate-200 bg-slate-50"
           {...register("description")}
         />
+          <FormFieldError message={errors.description?.message} />
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
@@ -168,6 +169,7 @@ export function TaskForm() {
               <SelectItem value="Done">Tamamlandı</SelectItem>
             </SelectContent>
           </Select>
+          <FormFieldError message={errors.status?.message} />
         </div>
 
         <div className="space-y-2">
@@ -193,6 +195,7 @@ export function TaskForm() {
               <SelectItem value="High">Yüksek</SelectItem>
             </SelectContent>
           </Select>
+          <FormFieldError message={errors.priority?.message} />
         </div>
       </div>
 

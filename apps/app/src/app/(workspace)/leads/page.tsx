@@ -55,7 +55,7 @@ function LeadsPageContent() {
   const openModal = useModalStore((state) => state.openModal);
   const leads = useWorkspaceStore((state) => state.leads);
 
-  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters();
+  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters(["q","stage","priority","owner"]);
 
   const search = getFilter("q");
   const stage = getFilter("stage");

@@ -55,7 +55,7 @@ function TasksPageContent() {
   const projects = useWorkspaceStore((state) => state.projects);
   const members = useWorkspaceStore((state) => state.members);
 
-  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters();
+  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters(["q","project","priority","assignee"]);
 
   const search = getFilter("q");
   const projectFilter = getFilter("project");

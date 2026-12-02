@@ -62,7 +62,7 @@ export function Hero() {
               className="text-base leading-relaxed text-black/70"
             >
               PulseBoard ile projeleri, görevleri ve müşteri adaylarını tek
-              yerde yönet. JWT + рол sistemi, hızlı arayüz ve üretim kalitesinde
+              yerde yönet. Demo oturum, hızlı arayüz ve geliştirilmekte olan
               mimariyle.
             </motion.p>
 
@@ -90,7 +90,7 @@ export function Hero() {
             >
               {[
                 "Workspace + rol yönetimi (Owner/Admin/Member)",
-                "JWT + Refresh Token kimlik doğrulama",
+                "Tarayıcı tabanlı demo oturum",
                 "Hızlı UI: skeleton, empty state, sayfa geçişleri",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2">

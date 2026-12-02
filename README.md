@@ -7,7 +7,7 @@
 
 PulseBoard is a modern SaaS project management platform designed for small teams.
 
-It combines **task management**, **sprint planning**, and a lightweight **CRM** into a single workspace. Instead of using multiple tools for projects, customers, and team collaboration, PulseBoard brings everything together in one dashboard.
+It combines **task management**, **Kanban task tracking**, and a lightweight **CRM** into a single workspace. Instead of using multiple tools for projects, customers, and team collaboration, PulseBoard brings everything together in one dashboard.
 
 ## Screenshots
 
@@ -45,12 +45,12 @@ It combines **task management**, **sprint planning**, and a lightweight **CRM** 
 * TypeScript
 * Tailwind CSS
 * shadcn/ui
-* TanStack Query
+* Zustand (local demo state)
 * React Hook Form
 * Zod
 * Framer Motion
 
-### Backend
+### Backend (planned; not integrated)
 
 * ASP.NET Core 8 Web API
 * Entity Framework Core
@@ -60,7 +60,7 @@ It combines **task management**, **sprint planning**, and a lightweight **CRM** 
 * FluentValidation
 * Serilog
 
-### DevOps
+### DevOps (planned)
 
 * Docker
 * Docker Compose
@@ -91,6 +91,8 @@ PulseBoard is being built as a production-ready SaaS application to demonstrate 
 * Containerized Development Environment
 
 ## Current Status
+
+The working frontend demo includes Dashboard, Projects, Tasks, Leads, Team, Settings, Activity Feed, search/filtering and creation forms. Demo Auth and workspace data use browser storage. Server authentication, tenant isolation and sprint planning are not implemented. The lists below describe the production roadmap.
 
 ### Completed
 

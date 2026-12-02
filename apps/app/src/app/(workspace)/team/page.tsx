@@ -38,7 +38,7 @@ function TeamPageContent() {
   const openModal = useModalStore((state) => state.openModal);
   const teamMembers = useWorkspaceStore((state) => state.members);
 
-  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters();
+  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters(["q","role","status"]);
 
   const search = getFilter("q");
   const role = getFilter("role");

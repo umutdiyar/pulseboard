@@ -5,27 +5,27 @@ import { SectionReveal } from "@/components/site/SectionReveal";
 const features = [
   {
     title: "Workspace tabanlı yapı",
-    desc: "Her ekip ayrı workspace. Üyelik ve rol yönetimi (Owner/Admin/Member) ile güvenli kullanım.",
+    desc: "Demo workspace ve ekip listesi. Tenant izolasyonu ve sunucu yetkilendirmesi planlanıyor.",
   },
   {
-    title: "Üretim kalitesinde auth",
-    desc: "JWT + Refresh Token akışı. Güvenli oturum yönetimi ve token yenileme.",
+    title: "Demo oturum deneyimi",
+    desc: "Tarayıcı tabanlı Demo Auth. JWT ve token yenileme planlanıyor.",
   },
   {
     title: "Hızlı panel deneyimi",
-    desc: "Caching, skeleton loading, empty state ve sayfa geçişleri ile akıcı UI.",
+    desc: "Yerel demo verileri, boş durum ekranları ve sayfa geçişleri ile akıcı UI.",
   },
   {
     title: "Projeler & görevler",
-    desc: "Sprint mantığıyla görev yönetimi. Filtreleme, arama, durum akışı.",
+    desc: "Kanban ile görev yönetimi. Filtreleme, arama, durum akışı.",
   },
   {
     title: "Mini CRM (Lead)",
-    desc: "Müşteri adaylarını topla, etiketle, pipeline şeklinde takip et.",
+    desc: "Müşteri adaylarını oluştur, filtrele, pipeline şeklinde takip et.",
   },
   {
-    title: "Deploy-ready kurulum",
-    desc: "Docker + env yönetimi. CI/CD’ye uygun repo düzeni.",
+    title: "Frontend demo kurulumu",
+    desc: "İki Next.js uygulaması. Docker ve CI/CD planlanıyor.",
   },
 ];
 
@@ -39,7 +39,7 @@ const plans = [
   {
     name: "Pro",
     price: "₺199/ay",
-    desc: "Küçük ekipler için ideal.",
+    desc: "Örnek plan; satışa sunulmamıştır.",
     items: [
       "5 workspace üyesi",
       "Gelişmiş filtreleme",
@@ -51,7 +51,7 @@ const plans = [
   {
     name: "Business",
     price: "₺499/ay",
-    desc: "Daha fazla kontrol ve ölçek.",
+    desc: "Örnek plan; satışa sunulmamıştır.",
     items: [
       "Sınırsız üye",
       "Rol & izin yönetimi",
@@ -64,15 +64,15 @@ const plans = [
 const faqs = [
   {
     q: "Bu gerçekten production seviyesinde bir SaaS mimarisi mi?",
-    a: "Evet. Multi-tenant (workspace) yapısı, rol bazlı yetkilendirme, güvenli kimlik doğrulama ve ölçeklenebilir API mimarisi ile gerçek SaaS projeleri için tasarlandı.",
+    a: "Henüz değil. Mevcut sürüm yerel verilerle çalışan frontend demosudur. Tenant izolasyonu, sunucu yetkilendirmesi ve API planlanıyor.",
   },
   {
     q: "Panel ve API birbirinden bağımsız mı?",
-    a: "Evet. Next.js ile geliştirilen yönetim paneli ve .NET tabanlı API ayrı servislerdir. Bu sayede bağımsız deploy edilebilir ve ihtiyaç halinde ayrı ayrı ölçeklenebilir.",
+    a: "Panel Next.js ile çalışıyor. Ayrı bir .NET API planlanıyor; demo henüz API ile entegre değil.",
   },
   {
     q: "Projeye ödeme sistemi entegre edilebilir mi?",
-    a: "Evet. Fiyatlandırma planları ve abonelik mantısı hazır olacak şekilde tasarlandı. Stripe veya benzeri bir ödeme sistemi kolayca entegre edilebilir.",
+    a: "Planlar örnektir; abonelik ve ödeme altyapısı uygulanmadı.",
   },
   {
     q: "Bu sistemi kendi projem için özelleştirebilir miyim?",
@@ -161,7 +161,7 @@ export default function HomePage() {
               },
               {
                 t: "Proje & görev akışını kur",
-                d: "Sprint planla, görevleri takip et.",
+                d: "Proje oluştur, görevleri takip et.",
               },
             ].map((s, idx) => (
               <SectionReveal key={s.t} delay={idx * 0.06}>

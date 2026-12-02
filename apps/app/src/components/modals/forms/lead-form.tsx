@@ -172,6 +172,7 @@ export function LeadForm() {
               <SelectItem value="Won">Kazanıldı</SelectItem>
             </SelectContent>
           </Select>
+          <FormFieldError message={errors.stage?.message} />
         </div>
 
         <div className="space-y-2">
@@ -197,6 +198,7 @@ export function LeadForm() {
               <SelectItem value="High">Yüksek</SelectItem>
             </SelectContent>
           </Select>
+          <FormFieldError message={errors.priority?.message} />
         </div>
 
         <div className="space-y-2">
@@ -242,6 +244,7 @@ export function LeadForm() {
           className="min-h-28 resize-none rounded-2xl border-slate-200 bg-slate-50"
           {...register("notes")}
         />
+          <FormFieldError message={errors.notes?.message} />
       </div>
 
       <div className="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-end">
