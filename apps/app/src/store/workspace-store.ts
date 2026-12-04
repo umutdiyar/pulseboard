@@ -18,6 +18,8 @@ import type {
   Activity,
 } from "@/types/workspace";
 
+import type { Sprint } from "@/types/sprint";
+
 type CreateProjectInput = Omit<
   Project,
   "id" | "progress" | "tasks" | "completedTasks"
@@ -38,6 +40,7 @@ type WorkspaceState = {
   leads: Lead[];
   members: TeamMember[];
   activities: Activity[];
+  sprints: Sprint[];
 
   addProject: (input: CreateProjectInput) => Project;
   addTask: (input: CreateTaskInput) => Task;
@@ -75,6 +78,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       leads: initialLeads,
       members: initialMembers,
       activities: [],
+      sprints: [],
       addProject: (input) => {
         const project: Project = {
           ...input,
@@ -164,9 +168,15 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       inviteMember: (input) => {
-        const parsed = memberSchema.pick({ email: true, role: true }).parse(input);
+        const parsed = memberSchema
+          .pick({ email: true, role: true })
+          .parse(input);
         const email = parsed.email.toLowerCase();
-        if (get().members.some((member) => member.email.trim().toLowerCase() === email)) {
+        if (
+          get().members.some(
+            (member) => member.email.trim().toLowerCase() === email,
+          )
+        ) {
           throw new Error("Bu e-posta zaten çalışma alanında kayıtlı.");
         }
         input = { ...parsed, email };
@@ -300,12 +310,29 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           leads: initialLeads,
           members: initialMembers,
           activities: [],
+          sprints: [],
         });
       },
     }),
     {
       name: "pulseboard-workspace-data",
-      version: 3,
+      version: 4,
+      migrate: (persistedState: unknown) => {
+        if (
+          typeof persistedState !== "object" ||
+          persistedState === null ||
+          Array.isArray(persistedState)
+        ) {
+          throw new Error("Geçersiz workspace kaydı.");
+        }
+
+        const previous = persistedState as Record<string, unknown>;
+
+        return {
+          ...previous,
+          sprints: Array.isArray(previous.sprints) ? previous.sprints : [],
+        } as WorkspaceState;
+      },
     },
   ),
 );
