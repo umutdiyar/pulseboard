@@ -25,47 +25,47 @@ It combines **task management**, **Kanban task tracking**, and a lightweight **C
 
 ## Features (Planned)
 
-* 🔐 JWT Authentication & Refresh Tokens
-* 👥 Multi-Tenant Workspace Architecture
-* 🛡️ Role-Based Authorization (Owner / Admin / Member)
-* 📋 Project & Task Management
-* 🚀 Sprint Planning
-* 👤 Team Collaboration
-* 📈 Dashboard Analytics
-* 🤝 Lead & Customer (Mini CRM)
-* 📝 Activity Logs
-* 🔍 Search & Filtering
-* 📊 Workspace Statistics
+- 🔐 JWT Authentication & Refresh Tokens
+- 👥 Multi-Tenant Workspace Architecture
+- 🛡️ Role-Based Authorization (Owner / Admin / Member)
+- 📋 Project & Task Management
+- 🚀 Sprint Planning
+- 👤 Team Collaboration
+- 📈 Dashboard Analytics
+- 🤝 Lead & Customer (Mini CRM)
+- 📝 Activity Logs
+- 🔍 Search & Filtering
+- 📊 Workspace Statistics
 
 ## Tech Stack
 
 ### Frontend
 
-* Next.js (App Router)
-* TypeScript
-* Tailwind CSS
-* shadcn/ui
-* Zustand (local demo state)
-* React Hook Form
-* Zod
-* Framer Motion
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Zustand (local demo state)
+- React Hook Form
+- Zod
+- Framer Motion
 
 ### Backend (planned; not integrated)
 
-* ASP.NET Core 8 Web API
-* Entity Framework Core
-* PostgreSQL
-* JWT Authentication
-* Refresh Tokens
-* FluentValidation
-* Serilog
+- ASP.NET Core 8 Web API
+- Entity Framework Core
+- PostgreSQL
+- JWT Authentication
+- Refresh Tokens
+- FluentValidation
+- Serilog
 
 ### DevOps (planned)
 
-* Docker
-* Docker Compose
-* GitHub Actions
-* CI/CD Pipeline
+- Docker
+- Docker Compose
+- GitHub Actions
+- CI/CD Pipeline
 
 ## Project Structure
 
@@ -83,12 +83,12 @@ infra/              # Docker & infrastructure
 
 PulseBoard is being built as a production-ready SaaS application to demonstrate modern full-stack development practices, including:
 
-* Clean Architecture
-* Multi-Tenant Design
-* Secure Authentication
-* Scalable Backend
-* Modern React Development
-* Containerized Development Environment
+- Clean Architecture
+- Multi-Tenant Design
+- Secure Authentication
+- Scalable Backend
+- Modern React Development
+- Containerized Development Environment
 
 ## Current Status
 
@@ -96,42 +96,42 @@ The working frontend demo includes Dashboard, Projects, Tasks, Leads, Team, Sett
 
 ### Completed
 
-* Repository setup
-* Project planning
-* Initial architecture
+- Repository setup
+- Project planning
+- Initial architecture
 
 ### In Progress
 
-* Landing page
-* Dashboard UI
-* Authentication
-* Backend API
-* Database integration
+- Landing page
+- Dashboard UI
+- Authentication
+- Backend API
+- Database integration
 
 ### Planned
 
-* Workspace management
-* Projects
-* Tasks
-* Sprint boards
-* CRM module
-* Analytics dashboard
-* Notifications
+- Workspace management
+- Projects
+- Tasks
+- Sprint boards
+- CRM module
+- Analytics dashboard
+- Notifications
 
 ## Roadmap
 
-* [ ] Landing Page
-* [ ] Authentication
-* [ ] Workspace System
-* [ ] Role Management
-* [ ] Projects
-* [ ] Tasks
-* [ ] Sprint Board
-* [ ] Mini CRM
-* [ ] Dashboard Analytics
-* [ ] Docker Deployment
-* [ ] CI/CD Pipeline
-* [ ] Production Release
+- [ ] Landing Page
+- [ ] Authentication
+- [ ] Workspace System
+- [ ] Role Management
+- [ ] Projects
+- [ ] Tasks
+- [ ] Sprint Board
+- [ ] Mini CRM
+- [ ] Dashboard Analytics
+- [ ] Docker Deployment
+- [ ] CI/CD Pipeline
+- [ ] Production Release
 
 ## Why PulseBoard?
 
