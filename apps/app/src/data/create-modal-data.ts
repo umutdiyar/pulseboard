@@ -35,4 +35,11 @@ export const createModalConfig: Record<
       "E-posta adresi üzerinden çalışma alanına yeni bir üye davet et.",
     submitLabel: "Daveti gönder",
   },
+
+  sprint: {
+    title: "Yeni sprint oluştur",
+    description:
+      "Bir proje için sprint planla, hedefini belirle ve çalışma tarihlerini seç.",
+    submitLabel: "Sprint oluştur",
+  },
 };

@@ -5,6 +5,7 @@ import {
   ListTodo,
   Target,
   UserPlus,
+  CalendarRange,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ import { LeadForm } from "./modals/forms/lead-form";
 import { MemberForm } from "./modals/forms/member-form";
 import { ProjectForm } from "./modals/forms/project-form";
 import { TaskForm } from "./modals/forms/task-form";
+import { SprintForm } from "./modals/forms/sprint-form";
 
 type ValidModalType = Exclude<CreateModalType, null>;
 
@@ -52,6 +54,11 @@ const modalPresentation: Record<ValidModalType, ModalPresentation> = {
     icon: UserPlus,
     iconClassName: "from-amber-500 to-orange-600",
   },
+
+  sprint: {
+    icon: CalendarRange,
+    iconClassName: "from-violet-500 to-indigo-600",
+  },
 };
 
 function ModalForm({ type }: { type: ValidModalType }) {
@@ -67,6 +74,9 @@ function ModalForm({ type }: { type: ValidModalType }) {
 
     case "member":
       return <MemberForm />;
+
+    case "sprint":
+      return <SprintForm />;
   }
 }
 

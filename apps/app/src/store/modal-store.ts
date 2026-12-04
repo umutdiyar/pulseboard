@@ -1,6 +1,12 @@
 import { create } from "zustand";
 
-export type CreateModalType = "project" | "task" | "lead" | "member" | null;
+export type CreateModalType =
+  | "project"
+  | "task"
+  | "lead"
+  | "member"
+  | "sprint"
+  | null;
 
 type ModalState = {
   type: CreateModalType;

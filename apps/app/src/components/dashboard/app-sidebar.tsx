@@ -10,6 +10,7 @@ import {
   Target,
   Sparkles,
   LogOut,
+  CalendarRange,
 } from "lucide-react";
 import { useAuthStore } from "@/store/auth-store";
 import { WorkspaceSwitcher } from "@/components/dashboard/workspace-switcher";
@@ -20,6 +21,11 @@ const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: BarChart3 },
   { label: "Projects", href: "/projects", icon: FolderKanban },
   { label: "Tasks", href: "/tasks", icon: ListTodo },
+  {
+    label: "Sprints",
+    href: "/sprints",
+    icon: CalendarRange,
+  },
   { label: "Leads", href: "/leads", icon: Target },
   { label: "Team", href: "/team", icon: Users },
   { label: "Settings", href: "/settings", icon: Settings },
