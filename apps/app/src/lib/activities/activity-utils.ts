@@ -23,6 +23,9 @@ const activityValueLabels: Record<string, string> = {
   Active: "Aktif",
   Paused: "Duraklatıldı",
   Completed: "Tamamlandı",
+  planned: "Planlandı",
+  active: "Aktif",
+  completed: "Tamamlandı",
 };
 
 export function getActivityValueLabel(value?: string) {
@@ -54,6 +57,12 @@ export function getActivityDescription(activity: Activity) {
 
     case "invited":
       return `"${activity.entityName}" kullanıcısını çalışma alanına davet etti.`;
+
+    case "sprint_assigned":
+      return `"${activity.entityName}" görevini "${activity.metadata?.to ?? "Sprint"}" sprint'ine atadı.`;
+
+    case "sprint_unassigned":
+      return `"${activity.entityName}" görevini "${activity.metadata?.from ?? "Sprint"}" sprint'inden çıkardı.`;
 
     default:
       return `"${activity.entityName}" üzerinde işlem yaptı.`;

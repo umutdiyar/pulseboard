@@ -20,6 +20,16 @@ import type {
 
 import type { Sprint } from "@/types/sprint";
 
+import {
+  normalizeTaskRelations,
+  normalizeTasks,
+} from "@/lib/tasks/task-relations";
+import {
+  migrateWorkspace,
+  WORKSPACE_STORAGE_VERSION,
+} from "./workspace-migration";
+import { createSprintActions, type SprintActions } from "./sprint-actions";
+
 type CreateProjectInput = Omit<
   Project,
   "id" | "progress" | "tasks" | "completedTasks"
@@ -51,7 +61,7 @@ type WorkspaceState = {
   moveLead: (leadId: string, status: Lead["stage"]) => void;
 
   resetDemoData: () => void;
-};
+} & SprintActions;
 
 function createId(prefix: string) {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -74,11 +84,19 @@ export const useWorkspaceStore = create<WorkspaceState>()(
   persist(
     (set, get) => ({
       projects: initialProjects,
-      tasks: initialTasks,
+      tasks: normalizeTasks(initialTasks, initialProjects),
       leads: initialLeads,
       members: initialMembers,
       activities: [],
       sprints: [],
+      ...createSprintActions({
+        get,
+        set: (updater) => set((state) => updater(state)),
+        createId,
+        createActivity,
+        getActorName: () => useAuthStore.getState().user?.name ?? "Admin User",
+        maxActivityCount: MAX_ACTIVITY_COUNT,
+      }),
       addProject: (input) => {
         const project: Project = {
           ...input,
@@ -108,10 +126,14 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       addTask: (input) => {
-        const task: Task = {
-          ...input,
-          id: createId("task"),
-        };
+        const task = normalizeTaskRelations(
+          {
+            ...input,
+            id: createId("task"),
+            sprintId: null,
+          },
+          get().projects,
+        );
 
         const activity = createActivity({
           actorName: useAuthStore.getState().user?.name ?? "Admin User",
@@ -125,13 +147,14 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           tasks: [task, ...state.tasks],
 
           projects: state.projects.map((project) =>
-            project.name === task.project
+            project.id === task.projectId
               ? {
                   ...project,
                   tasks: project.tasks + 1,
                 }
               : project,
           ),
+
           activities: [activity, ...state.activities].slice(
             0,
             MAX_ACTIVITY_COUNT,
@@ -224,6 +247,14 @@ export const useWorkspaceStore = create<WorkspaceState>()(
             return state;
           }
 
+          const assignedSprint = state.sprints.find(
+            (sprint) => sprint.id === task.sprintId,
+          );
+
+          if (assignedSprint?.status === "completed") {
+            return state;
+          }
+
           const previousStatus = task.status;
 
           const activity = createActivity({
@@ -306,7 +337,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       resetDemoData: () => {
         set({
           projects: initialProjects,
-          tasks: initialTasks,
+          tasks: normalizeTasks(initialTasks, initialProjects),
           leads: initialLeads,
           members: initialMembers,
           activities: [],
@@ -316,23 +347,8 @@ export const useWorkspaceStore = create<WorkspaceState>()(
     }),
     {
       name: "pulseboard-workspace-data",
-      version: 4,
-      migrate: (persistedState: unknown) => {
-        if (
-          typeof persistedState !== "object" ||
-          persistedState === null ||
-          Array.isArray(persistedState)
-        ) {
-          throw new Error("Geçersiz workspace kaydı.");
-        }
-
-        const previous = persistedState as Record<string, unknown>;
-
-        return {
-          ...previous,
-          sprints: Array.isArray(previous.sprints) ? previous.sprints : [],
-        } as WorkspaceState;
-      },
+      version: WORKSPACE_STORAGE_VERSION,
+      migrate: migrateWorkspace,
     },
   ),
 );

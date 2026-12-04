@@ -67,9 +67,23 @@ export function TaskForm() {
 
   async function onSubmit(values: TaskFormValues) {
     try {
+      const selectedProject = projects.find(
+        (project) => project.id === values.project,
+      );
+
+      if (!selectedProject) {
+        toast.error("Seçilen proje bulunamadı");
+        return;
+      }
+
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      addTask(values);
+      addTask({
+        ...values,
+        project: selectedProject.name,
+        projectId: selectedProject.id,
+        sprintId: null,
+      });
 
       toast.success("Görev oluşturuldu", {
         description: `${values.title} görev listesine eklendi.`,
@@ -110,7 +124,7 @@ export function TaskForm() {
           className="min-h-28 resize-none rounded-2xl border-slate-200 bg-slate-50"
           {...register("description")}
         />
-          <FormFieldError message={errors.description?.message} />
+        <FormFieldError message={errors.description?.message} />
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
@@ -135,7 +149,7 @@ export function TaskForm() {
               avoidCollisions={false}
             >
               {projects.map((projectItem) => (
-                <SelectItem key={projectItem.id} value={projectItem.name}>
+                <SelectItem key={projectItem.id} value={projectItem.id}>
                   {projectItem.name}
                 </SelectItem>
               ))}

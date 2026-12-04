@@ -49,7 +49,11 @@ it("creates entities, increments project task count and records newest activitie
     ...initial.projects[0],
     name: "Regression project",
   });
-  const task = initial.addTask({ ...initial.tasks[0], project: project.name });
+  const task = initial.addTask({
+    ...initial.tasks[0],
+    project: project.name,
+    projectId: project.id,
+  });
   const lead = initial.addLead(initial.leads[0]);
   const member = initial.inviteMember({
     email: "new.member@example.com",
@@ -71,7 +75,7 @@ it("creates entities, increments project task count and records newest activitie
   const persisted = JSON.parse(
     localStorage.getItem("pulseboard-workspace-data")!,
   );
-  expect(persisted.version).toBe(4);
+  expect(persisted.version).toBe(5);
   expect(persisted.state.activities).toEqual(store.getState().activities);
 });
 

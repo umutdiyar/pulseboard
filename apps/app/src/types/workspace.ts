@@ -21,6 +21,8 @@ export type Task = {
   title: string;
   description: string;
   project: string;
+  projectId?: string | null;
+  sprintId?: string | null;
   assignee: string;
   priority: TaskPriority;
   status: TaskStatus;
@@ -57,7 +59,12 @@ export type TeamMember = {
   joinedAt: string;
 };
 
-export type ActivityAction = "created" | "status_changed" | "invited";
+export type ActivityAction =
+  | "created"
+  | "status_changed"
+  | "invited"
+  | "sprint_assigned"
+  | "sprint_unassigned";
 
 export type ActivityEntityType =
   | "project"
