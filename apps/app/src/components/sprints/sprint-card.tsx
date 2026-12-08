@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-
+import Link from "next/link";
 import {
+  ArrowRight,
   CalendarDays,
   CheckCircle2,
   FolderKanban,
@@ -17,6 +18,7 @@ import { getSprintProgress } from "@/lib/selectors/sprint-selectors";
 import { isValidDateOnly } from "@/lib/sprints/sprint-rules";
 
 import { SprintStatusBadge } from "./sprint-status-badge";
+import { Button } from "@/components/ui/button";
 
 type SprintCardProps = {
   sprint: Sprint;
@@ -47,6 +49,10 @@ export function SprintCard({
   const progress = getSprintProgress(tasks, sprint.id);
 
   const isCompleted = sprint.status === "completed";
+  const backlogHref = `/backlog?${new URLSearchParams({
+    project: sprint.projectId,
+    sprint: sprint.id,
+  }).toString()}`;
 
   return (
     <motion.article
@@ -155,6 +161,16 @@ export function SprintCard({
             </p>
           </div>
         </div>
+      </div>
+
+      <div className="mt-5 border-t border-slate-100 pt-4">
+        <Button asChild variant="outline" className="w-full rounded-xl">
+          <Link href={backlogHref}>
+            {isCompleted ? "Sprint kapsamını görüntüle" : "Backlog'u yönet"}
+
+            <ArrowRight size={16} />
+          </Link>
+        </Button>
       </div>
     </motion.article>
   );

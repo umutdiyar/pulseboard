@@ -11,6 +11,7 @@ import {
   Users,
   LogOut,
   CalendarRange,
+  Layers,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,11 +29,8 @@ const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: BarChart3 },
   { label: "Projects", href: "/projects", icon: FolderKanban },
   { label: "Tasks", href: "/tasks", icon: ListTodo },
-  {
-    label: "Sprints",
-    href: "/sprints",
-    icon: CalendarRange,
-  },
+  { label: "Sprints", href: "/sprints", icon: CalendarRange },
+  { label: "Backlog", href: "/backlog", icon: Layers },
   { label: "Leads", href: "/leads", icon: Target },
   { label: "Team", href: "/team", icon: Users },
   { label: "Settings", href: "/settings", icon: Settings },

@@ -105,8 +105,9 @@ export function SprintForm() {
             </p>
 
             <p className="mt-1 text-xs leading-5 text-indigo-700">
-              Yeni sprint planlanan durumda oluşturulur. Sprint&apos;e görev
-              ekleme ve başlatma işlemleri sonraki adımlarda yapılabilir.
+              Yeni sprint planlanan durumda oluşturulur. Backlog üzerinden
+              sprint kapsamına görev ekleyebilir ve çalışma dönemini
+              planlayabilirsiniz.{" "}
             </p>
           </div>
         </div>
