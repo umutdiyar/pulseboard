@@ -6,6 +6,7 @@ import {
   hasActiveSprint,
   validateSprintDates,
 } from "@/lib/sprints/sprint-rules";
+import { getSprintProgress } from "@/lib/selectors/sprint-selectors";
 
 export type CreateSprintInput = Pick<
   Sprint,
@@ -109,6 +110,7 @@ export function createSprintActions({
         createdAt: new Date().toISOString(),
         startedAt: null,
         completedAt: null,
+        completionSnapshot: null,
       };
 
       const activity = createActivity({
@@ -174,6 +176,15 @@ export function createSprintActions({
         throw new Error("Yalnızca aktif sprint tamamlanabilir.");
       }
 
+      const progress = getSprintProgress(get().tasks, sprintId);
+
+      const completionSnapshot = {
+        totalTasks: progress.total,
+        completedTasks: progress.completed,
+        returnedTasks: progress.remaining,
+        progress: progress.progress,
+      };
+
       const activity = createActivity({
         actorName: getActorName(),
         action: "status_changed",
@@ -195,6 +206,7 @@ export function createSprintActions({
                 ...item,
                 status: "completed",
                 completedAt,
+                completionSnapshot,
               }
             : item,
         ),

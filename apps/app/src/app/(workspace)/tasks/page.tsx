@@ -1,17 +1,9 @@
 "use client";
 
 import { Suspense } from "react";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Circle,
-  Clock3,
-  ListTodo,
-  Plus,
-} from "lucide-react";
-import { TaskColumn } from "@/components/tasks/task-column";
+import { ListTodo, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
+import { TaskBoard } from "@/components/tasks/task-board";
 import { filterTasks } from "@/lib/selectors/task-selectors";
 import { useRequireAuth } from "@/lib/auth/auth-guard";
 import { useModalStore } from "@/store/modal-store";
@@ -22,16 +14,6 @@ import { FilterBar } from "@/components/filters/filter-bar";
 import { SearchFilter } from "@/components/filters/search-filter";
 import { SelectFilter } from "@/components/filters/select-filter";
 import { useQueryFilters } from "@/hooks/use-query-filters";
-
-import {
-  DndContext,
-  DragEndEvent,
-  PointerSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
-import { isTaskStatus } from "@/lib/workspace-dnd";
-import { toast } from "sonner";
 
 export default function TasksPage() {
   return (
@@ -55,7 +37,12 @@ function TasksPageContent() {
   const projects = useWorkspaceStore((state) => state.projects);
   const members = useWorkspaceStore((state) => state.members);
 
-  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters(["q","project","priority","assignee"]);
+  const { getFilter, setFilter, clearFilters, hasFilters } = useQueryFilters([
+    "q",
+    "project",
+    "priority",
+    "assignee",
+  ]);
 
   const search = getFilter("q");
   const projectFilter = getFilter("project");
@@ -68,70 +55,6 @@ function TasksPageContent() {
     priority,
     assignee,
   });
-
-  const taskColumns = [
-    {
-      title: "Todo" as const,
-      description: "Planlanan işler",
-      icon: Circle,
-      tasks: filteredTasks.filter((task) => task.status === "Todo"),
-    },
-    {
-      title: "In Progress" as const,
-      description: "Aktif geliştirme",
-      icon: Clock3,
-      tasks: filteredTasks.filter((task) => task.status === "In Progress"),
-    },
-    {
-      title: "Review" as const,
-      description: "Kontrol bekleyenler",
-      icon: AlertCircle,
-      tasks: filteredTasks.filter((task) => task.status === "Review"),
-    },
-    {
-      title: "Done" as const,
-      description: "Tamamlanan işler",
-      icon: CheckCircle2,
-      tasks: filteredTasks.filter((task) => task.status === "Done"),
-    },
-  ];
-
-  const moveTask = useWorkspaceStore((state) => state.moveTask);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-  );
-
-  function handleTaskDragEnd(event: DragEndEvent) {
-    const { active, over } = event;
-
-    if (!over) {
-      return;
-    }
-
-    const taskId = String(active.id);
-    const targetStatus = String(over.id);
-
-    if (!isTaskStatus(targetStatus)) {
-      return;
-    }
-
-    const task = tasks.find((item) => item.id === taskId);
-
-    if (!task) {
-      return;
-    }
-
-    if (task.status === targetStatus) {
-      return;
-    }
-
-    moveTask(taskId, targetStatus);
-
-    toast.success("Görev durumu güncellendi", {
-      description: `${task.title} yeni kolona taşındı.`,
-    });
-  }
 
   if (!canRenderProtected) {
     return (
@@ -157,8 +80,8 @@ function TasksPageContent() {
               </h1>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-                Sprint içindeki işleri kanban görünümünde takip et. Öncelik,
-                assignee, proje ve durum bilgilerini tek yerde gör.
+                Çalışma alanındaki görevleri kanban görünümünde takip et.
+                Öncelik, assignee, proje ve durum bilgilerini tek yerde gör.
               </p>
             </div>
 
@@ -222,13 +145,7 @@ function TasksPageContent() {
         <ClearFiltersButton visible={hasFilters()} onClear={clearFilters} />
       </FilterBar>
 
-      <DndContext sensors={sensors} onDragEnd={handleTaskDragEnd}>
-        <section className="grid gap-5 xl:grid-cols-4">
-          {taskColumns.map((column) => (
-            <TaskColumn key={column.title} column={column} />
-          ))}
-        </section>
-      </DndContext>
+      <TaskBoard tasks={filteredTasks} />
     </div>
   );
 }

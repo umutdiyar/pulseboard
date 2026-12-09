@@ -14,11 +14,15 @@ import {
 import type { Sprint } from "@/types/sprint";
 import type { Task } from "@/types/workspace";
 
-import { getSprintProgress } from "@/lib/selectors/sprint-selectors";
+import {
+  getSprintProgress,
+  getSprintDisplayProgress,
+} from "@/lib/selectors/sprint-selectors";
 import { isValidDateOnly } from "@/lib/sprints/sprint-rules";
 
 import { SprintStatusBadge } from "./sprint-status-badge";
 import { Button } from "@/components/ui/button";
+import { SprintLifecycleActions } from "./sprint-lifecycle-actions";
 
 type SprintCardProps = {
   sprint: Sprint;
@@ -46,7 +50,8 @@ export function SprintCard({
   tasks,
   index,
 }: SprintCardProps) {
-  const progress = getSprintProgress(tasks, sprint.id);
+  const displayProgress = getSprintDisplayProgress(sprint, tasks);
+  const progress = displayProgress ?? getSprintProgress(tasks, sprint.id);
 
   const isCompleted = sprint.status === "completed";
   const backlogHref = `/backlog?${new URLSearchParams({
@@ -99,14 +104,14 @@ export function SprintCard({
       </div>
 
       <div className="mt-auto pt-6">
-        {isCompleted ? (
+        {!displayProgress ? (
           <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3">
             <p className="text-xs font-medium text-slate-600">
               Sprint tamamlandı
             </p>
 
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Tarihsel sprint ilerleme raporu henüz kullanılabilir değil.
+              Bu sprint için tarihsel ilerleme kaydı bulunmuyor.{" "}
             </p>
           </div>
         ) : (
@@ -142,7 +147,9 @@ export function SprintCard({
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <ListTodo size={14} />
 
-              {isCompleted ? "Kayıtlı görev" : "Toplam görev"}
+              {isCompleted && !displayProgress
+                ? "Kayıtlı görev"
+                : "Toplam görev"}
             </div>
 
             <p className="mt-1 text-lg font-semibold text-slate-950">
@@ -164,13 +171,27 @@ export function SprintCard({
       </div>
 
       <div className="mt-5 border-t border-slate-100 pt-4">
-        <Button asChild variant="outline" className="w-full rounded-xl">
-          <Link href={backlogHref}>
-            {isCompleted ? "Sprint kapsamını görüntüle" : "Backlog'u yönet"}
+        <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+          <Button asChild variant="outline" className="w-full rounded-xl">
+            <Link href={`/sprints/${encodeURIComponent(sprint.id)}`}>
+              {sprint.status === "active"
+                ? "Sprint Board"
+                : sprint.status === "completed"
+                  ? "Sprint geçmişi"
+                  : "Sprint detayları"}
 
-            <ArrowRight size={16} />
-          </Link>
-        </Button>
+              <ArrowRight size={16} />
+            </Link>
+          </Button>
+
+          <Button asChild variant="outline" className="w-full rounded-xl">
+            <Link href={backlogHref}>
+              {isCompleted ? "Sprint kapsamını görüntüle" : "Backlog'u yönet"}
+            </Link>
+          </Button>
+
+          <SprintLifecycleActions sprintId={sprint.id} />
+        </div>
       </div>
     </motion.article>
   );

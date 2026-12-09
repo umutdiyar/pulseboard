@@ -11,12 +11,18 @@ import type { Task } from "@/types/workspace";
 type DraggableTaskProps = {
   task: Task;
   children: ReactNode;
+  disabled?: boolean;
 };
 
-export function DraggableTask({ task, children }: DraggableTaskProps) {
+export function DraggableTask({
+  task,
+  children,
+  disabled = false,
+}: DraggableTaskProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
       id: task.id,
+      disabled,
 
       data: {
         type: "task",
@@ -35,7 +41,13 @@ export function DraggableTask({ task, children }: DraggableTaskProps) {
       style={style}
       {...attributes}
       {...listeners}
-      className={isDragging ? "cursor-grabbing opacity-40" : "cursor-grab"}
+      className={
+        disabled
+          ? "cursor-default"
+          : isDragging
+            ? "cursor-grabbing opacity-40"
+            : "cursor-grab"
+      }
     >
       {children}
     </div>

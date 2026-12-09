@@ -39,3 +39,22 @@ export function getSprintProgress(tasks: Task[], sprintId: string) {
     progress,
   };
 }
+
+export function getSprintDisplayProgress(sprint: Sprint, tasks: Task[]) {
+  if (sprint.status !== "completed") {
+    return getSprintProgress(tasks, sprint.id);
+  }
+
+  const snapshot = sprint.completionSnapshot;
+
+  if (!snapshot) {
+    return null;
+  }
+
+  return {
+    total: snapshot.totalTasks,
+    completed: snapshot.completedTasks,
+    remaining: snapshot.returnedTasks,
+    progress: snapshot.progress,
+  };
+}

@@ -5,7 +5,17 @@ import { TaskCard } from "@/components/tasks/task-card";
 import { DraggableTask } from "@/components/tasks/draggable-task";
 import { TaskDropZone } from "@/components/tasks/task-drop-zone";
 
-export function TaskColumn({ column }: { column: TaskColumnType }) {
+type TaskColumnProps = {
+  column: TaskColumnType;
+  lockedTaskIds?: ReadonlySet<string>;
+  readOnly?: boolean;
+};
+
+export function TaskColumn({
+  column,
+  lockedTaskIds,
+  readOnly = false,
+}: TaskColumnProps) {
   const Icon = column.icon;
 
   return (
@@ -33,17 +43,31 @@ export function TaskColumn({ column }: { column: TaskColumnType }) {
       <TaskDropZone status={column.title}>
         <div className="min-h-32 space-y-3">
           {column.tasks.length > 0 ? (
-            column.tasks.map((task, index) => (
-              <DraggableTask key={task.id} task={task}>
-                <TaskCard task={task} index={index} />
-              </DraggableTask>
-            ))
+            column.tasks.map((task, index) => {
+              const locked = readOnly || lockedTaskIds?.has(task.id);
+
+              return (
+                <div key={task.id}>
+                  <DraggableTask task={task} disabled={locked}>
+                    <TaskCard task={task} index={index} />
+                  </DraggableTask>
+
+                  {locked && (
+                    <p className="mt-1 px-2 text-xs text-slate-400">
+                      Salt okunur görev
+                    </p>
+                  )}
+                </div>
+              );
+            })
           ) : (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center">
               <p className="text-sm font-medium text-slate-700">Boş kolon</p>
 
               <p className="mt-1 text-xs text-slate-400">
-                Buraya görev sürüklenebilir.
+                {readOnly
+                  ? "Bu kolonda görev bulunmuyor."
+                  : "Buraya görev sürüklenebilir."}
               </p>
             </div>
           )}
