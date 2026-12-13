@@ -1,11 +1,13 @@
 "use client";
-
+import Link from "next/link";
 import {
   Activity as ActivityIcon,
   FolderKanban,
   ListTodo,
   Target,
   UserPlus,
+  CalendarRange,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,12 +26,12 @@ const entityIcons: Record<ActivityEntityType, typeof ActivityIcon> = {
   task: ListTodo,
   lead: Target,
   member: UserPlus,
-  sprint: ActivityIcon,
+  sprint: CalendarRange,
 };
 
 export function ActivityFeed() {
   const activities = useWorkspaceStore((state) => state.activities);
-
+  const sprints = useWorkspaceStore((state) => state.sprints);
   const recentActivities = activities.slice(0, 6);
 
   return (
@@ -62,7 +64,7 @@ export function ActivityFeed() {
             </p>
 
             <p className="mt-1 max-w-xs text-sm leading-6 text-slate-500">
-              Proje, görev veya müşteri adayı oluşturduğunuzda aktiviteler
+              Proje, görev, sprint veya müşteri adayı oluşturduğunda aktiviteler
               burada görünecek.
             </p>
           </div>
@@ -70,6 +72,10 @@ export function ActivityFeed() {
           <div className="space-y-1">
             {recentActivities.map((activity) => {
               const Icon = entityIcons[activity.entityType];
+              const relatedSprint =
+                activity.entityType === "sprint"
+                  ? sprints.find((sprint) => sprint.id === activity.entityId)
+                  : undefined;
 
               return (
                 <div
@@ -91,6 +97,18 @@ export function ActivityFeed() {
                     <p className="mt-1 text-xs text-slate-400">
                       {formatRelativeTime(activity.createdAt)}
                     </p>
+
+                    {relatedSprint && (
+                      <Link
+                        href={`/sprints/${encodeURIComponent(
+                          relatedSprint.id,
+                        )}`}
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+                      >
+                        Sprint detayları
+                        <ArrowUpRight size={13} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               );

@@ -1,8 +1,6 @@
 import {
   Activity,
   CheckCircle2,
-  CircleDashed,
-  Clock3,
   FolderKanban,
   ListTodo,
   Target,
@@ -58,56 +56,11 @@ export const quickActions = [
   },
 ];
 
-export const sprintTasks = [
-  {
-    title: "Dashboard responsive shell",
-    status: "Done",
-    icon: CheckCircle2,
-  },
-  {
-    title: "Workspace switcher UI",
-    status: "In progress",
-    icon: CircleDashed,
-  },
-  {
-    title: "JWT auth endpoint plan",
-    status: "Backlog",
-    icon: Clock3,
-  },
-];
-
 export const leadPipeline = [
   { label: "New", count: 12, value: 68, color: "bg-cyan-500" },
   { label: "Qualified", count: 8, value: 52, color: "bg-indigo-500" },
   { label: "Proposal", count: 5, value: 34, color: "bg-amber-500" },
   { label: "Won", count: 3, value: 22, color: "bg-emerald-500" },
-];
-
-export const recentTasks = [
-  {
-    title: "Auth guard polish",
-    project: "PulseBoard App",
-    priority: "High",
-    status: "In progress",
-  },
-  {
-    title: "Landing CTA analytics",
-    project: "Marketing",
-    priority: "Medium",
-    status: "Review",
-  },
-  {
-    title: "Lead empty state design",
-    project: "CRM",
-    priority: "Low",
-    status: "Todo",
-  },
-  {
-    title: "Refresh token strategy",
-    project: "Backend API",
-    priority: "High",
-    status: "Backlog",
-  },
 ];
 
 export const activities = [

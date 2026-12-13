@@ -1,10 +1,9 @@
-
 # PulseBoard > 🚧 **Work in Progress**
 
 **A modern SaaS workspace for project management, task tracking, sprint planning, and lightweight CRM.**
 
 > **Project Status:** Active Development  
-> **Current Milestone:** Sprint Management  
+> **Current Milestone:** Sprint Management — Final Integration
 > **Current Release:** Functional Frontend Demo
 
 ## Overview
@@ -121,22 +120,74 @@ Sales workflow:
 
 ### Sprint Management
 
+Sprint management has been implemented in the
+[feat/sprint-management](https://github.com/umutdiyar/pulseboard/tree/feat/sprint-management)
+feature branch.
+
+The module is awaiting final validation and integration into the main branch.
+
+| Phase | Development Stage                | Status             |
+| ----- | -------------------------------- | ------------------ |
+| 01    | Sprint Domain & Persistence      | Implemented        |
+| 02    | Sprint Store & Business Rules    | Implemented        |
+| 03    | Sprint Management UI             | Implemented        |
+| 04    | Backlog Management               | Implemented        |
+| 05    | Active Sprint Board              | Implemented        |
+| 06    | Sprint Lifecycle UI              | Implemented        |
+| 07    | Dashboard & Activity Integration | Implemented        |
+| 08    | Final Testing & Integration      | Pending Validation |
+
+### Sprint Capabilities
+
+- [x] Project-scoped Sprint domain model
+- [x] Sprint date validation
+- [x] Sprint lifecycle transitions
+- [x] One active Sprint per project
+- [x] ID-based Task–Project–Sprint relationships
+- [x] Sprint creation and listing interface
+- [x] Project backlog management
+- [x] Task assignment and removal
+- [x] Cross-project assignment protection
+- [x] Active Sprint Kanban board
+- [x] Shared drag-and-drop task board
+- [x] Sprint lifecycle confirmation dialogs
+- [x] Automatic return of unfinished tasks to the backlog
+- [x] Completed Sprint task history protection
+- [x] Historical Sprint completion snapshots
+- [x] Dynamic Sprint progress calculation
+- [x] Dashboard active Sprint selection
+- [x] Dashboard Sprint task distribution
+- [x] Recent completed Sprint summary
+- [x] Activity feed integration
+- [x] Workspace persistence migrations
+- [x] Sprint domain and regression test coverage
+- [ ] Final validation
+- [ ] Merge into main
+
+Sprint lifecycle:
+
+`Planned` → `Active` → `Completed`
+
+Unfinished tasks are returned to the project backlog when a Sprint is completed. Completed tasks remain associated with the historical Sprint, while completion snapshots preserve the original scope and progress.
+
+### Sprint Management
+
 Sprint management is currently being developed in the
 [feat/sprint-management](https://github.com/umutdiyar/pulseboard/tree/feat/sprint-management)
 feature branch.
 
 The domain model, persistence layer, and core business rules have been implemented. The user-facing Sprint module is not yet integrated into the main branch.
 
-| Phase | Development Stage | Status |
-| --- | --- | --- |
-| 01 | Sprint Domain & Persistence | Completed |
-| 02 | Sprint Store & Business Rules | Completed |
-| 03 | Sprint Management UI | Next |
-| 04 | Backlog Management | Planned |
-| 05 | Active Sprint Board | Planned |
-| 06 | Sprint Lifecycle UI | Planned |
-| 07 | Dashboard & Activity Integration | Planned |
-| 08 | Final Testing & Integration | Planned |
+| Phase | Development Stage                | Status    |
+| ----- | -------------------------------- | --------- |
+| 01    | Sprint Domain & Persistence      | Completed |
+| 02    | Sprint Store & Business Rules    | Completed |
+| 03    | Sprint Management UI             | Next      |
+| 04    | Backlog Management               | Planned   |
+| 05    | Active Sprint Board              | Planned   |
+| 06    | Sprint Lifecycle UI              | Planned   |
+| 07    | Dashboard & Activity Integration | Planned   |
+| 08    | Final Testing & Integration      | Planned   |
 
 ### Sprint Capabilities
 
@@ -172,30 +223,30 @@ Sprint lifecycle:
 
 ### Frontend
 
-| Technology | Purpose |
-| --- | --- |
-| Next.js 16 | Application framework and App Router |
-| React 19 | User interface development |
-| TypeScript 5 | Static typing |
-| Tailwind CSS 4 | Styling |
-| shadcn/ui | Reusable UI components |
-| Radix UI | UI primitives |
-| Zustand 5 | State management and persistence |
-| React Hook Form | Form management |
-| Zod 4 | Schema validation |
-| dnd-kit | Drag-and-drop interactions |
-| Framer Motion | Animations |
-| Lucide React | Icons |
-| Sonner | Toast notifications |
+| Technology      | Purpose                              |
+| --------------- | ------------------------------------ |
+| Next.js 16      | Application framework and App Router |
+| React 19        | User interface development           |
+| TypeScript 5    | Static typing                        |
+| Tailwind CSS 4  | Styling                              |
+| shadcn/ui       | Reusable UI components               |
+| Radix UI        | UI primitives                        |
+| Zustand 5       | State management and persistence     |
+| React Hook Form | Form management                      |
+| Zod 4           | Schema validation                    |
+| dnd-kit         | Drag-and-drop interactions           |
+| Framer Motion   | Animations                           |
+| Lucide React    | Icons                                |
+| Sonner          | Toast notifications                  |
 
 ### Testing and Code Quality
 
-| Technology | Purpose |
-| --- | --- |
-| Vitest | Unit and regression testing |
-| ESLint | Static code analysis |
-| TypeScript Compiler | Type checking |
-| Next.js Build | Production build validation |
+| Technology          | Purpose                     |
+| ------------------- | --------------------------- |
+| Vitest              | Unit and regression testing |
+| ESLint              | Static code analysis        |
+| TypeScript Compiler | Type checking               |
+| Next.js Build       | Production build validation |
 
 ### Backend
 
@@ -244,6 +295,11 @@ PulseBoard
     |   +-- Dashboard
     |   +-- Projects
     |   +-- Tasks
+    |   +-- Sprints
+    |   |   +-- Sprint Planning
+    |   |   +-- Active Sprint Board
+    |   |   +-- Sprint History
+    |   +-- Backlog
     |   +-- Mini CRM
     |   +-- Team
     |   +-- Settings
@@ -333,12 +389,12 @@ pulseboard/
 +-- README.md
 ```
 
-| Directory | Responsibility |
-| --- | --- |
-| apps/marketing | Public marketing website |
-| apps/app | Workspace application |
+| Directory             | Responsibility            |
+| --------------------- | ------------------------- |
+| apps/marketing        | Public marketing website  |
+| apps/app              | Workspace application     |
 | server/PulseBoard.Api | ASP.NET Core API scaffold |
-| docs/screenshots | Project screenshots |
+| docs/screenshots      | Project screenshots       |
 
 ## Getting Started
 
@@ -371,9 +427,9 @@ npm --prefix apps/app ci
 npm run dev
 ```
 
-| Application | Local URL |
-| --- | --- |
-| Marketing Website | http://localhost:3000 |
+| Application           | Local URL             |
+| --------------------- | --------------------- |
+| Marketing Website     | http://localhost:3000 |
 | Workspace Application | http://localhost:3001 |
 
 Applications can also be started independently.
@@ -455,6 +511,19 @@ Remaining improvements:
 
 ### 04 — Sprint and Backlog Management
 
+**Status: Implemented — Pending Final Validation and Merge**
+
+- [x] Sprint domain and persistence
+- [x] Sprint lifecycle business rules
+- [x] Sprint management interface
+- [x] Project backlog management
+- [x] Active Sprint Kanban board
+- [x] Historical Sprint metrics
+- [x] Dashboard and Activity integration
+- [x] Automated regression test coverage
+- [ ] Final validation
+- [ ] Merge Sprint management into main
+
 **Status: In Progress**
 
 See the Current Development section for detailed Sprint implementation progress.
@@ -523,7 +592,8 @@ See the Current Development section for detailed Sprint implementation progress.
 - Team invitations do not send real emails.
 - Some legacy domain relationships still require normalization.
 - Some dashboard and project metrics use demonstration data.
-- Sprint management is under development in a separate feature branch.
+- Sprint management is implemented in a feature branch and awaits final validation and integration into main.
+- Historical Sprint snapshots store aggregate metrics rather than a complete archive of unfinished task details.
 - Backend services and PostgreSQL are not yet integrated.
 - Automated CI/CD and production deployment are planned.
 

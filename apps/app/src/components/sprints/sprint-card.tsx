@@ -170,28 +170,26 @@ export function SprintCard({
         </div>
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
-          <Button asChild variant="outline" className="w-full rounded-xl">
-            <Link href={`/sprints/${encodeURIComponent(sprint.id)}`}>
-              {sprint.status === "active"
-                ? "Sprint Board"
-                : sprint.status === "completed"
-                  ? "Sprint geçmişi"
-                  : "Sprint detayları"}
+      <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+        <Button asChild variant="outline" className="w-full rounded-xl">
+          <Link href={`/sprints/${encodeURIComponent(sprint.id)}`}>
+            {sprint.status === "active"
+              ? "Sprint Board"
+              : sprint.status === "completed"
+                ? "Sprint geçmişi"
+                : "Sprint detayları"}
 
-              <ArrowRight size={16} />
-            </Link>
-          </Button>
+            <ArrowRight size={16} />
+          </Link>
+        </Button>
 
-          <Button asChild variant="outline" className="w-full rounded-xl">
-            <Link href={backlogHref}>
-              {isCompleted ? "Sprint kapsamını görüntüle" : "Backlog'u yönet"}
-            </Link>
-          </Button>
+        <Button asChild variant="outline" className="w-full rounded-xl">
+          <Link href={backlogHref}>
+            {isCompleted ? "Sprint kapsamını görüntüle" : "Backlog'u yönet"}
+          </Link>
+        </Button>
 
-          <SprintLifecycleActions sprintId={sprint.id} />
-        </div>
+        <SprintLifecycleActions sprintId={sprint.id} />
       </div>
     </motion.article>
   );

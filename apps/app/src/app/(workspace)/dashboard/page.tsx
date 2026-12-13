@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { SprintOverview } from "@/components/dashboard/sprint-overview";
 import { LeadPipeline } from "@/components/dashboard/lead-pipeline";
@@ -10,6 +10,7 @@ import { getDashboardCounts } from "@/lib/selectors/dashboard-selectors";
 import { metricCards } from "@/data/dashboard-data";
 import { useRequireAuth } from "@/lib/auth/auth-guard";
 import { useAuthStore } from "@/store/auth-store";
+import { getDashboardActiveSprints } from "@/lib/selectors/dashboard-sprint-selectors";
 
 export default function DashboardPage() {
   const { canRenderProtected } = useRequireAuth("/login");
@@ -21,6 +22,9 @@ export default function DashboardPage() {
   const totals = [projects.length, tasks.length, leads.length, members.length];
   const user = useAuthStore((state) => state.user);
   const workspace = useAuthStore((state) => state.workspace);
+  const sprints = useWorkspaceStore((state) => state.sprints);
+
+  const activeSprints = getDashboardActiveSprints(sprints);
 
   if (!canRenderProtected) {
     return (
@@ -49,10 +53,18 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-950 px-4 py-3 text-white">
-            <p className="text-xs text-white/50">Current Sprint</p>
-            <p className="text-sm font-semibold">Sprint 03 · 72%</p>
-          </div>
+          <Link
+            href="/sprints"
+            className="rounded-2xl bg-slate-950 px-4 py-3 text-white transition hover:bg-slate-800"
+          >
+            <p className="text-xs text-white/50">Aktif Sprintler</p>
+
+            <p className="mt-1 text-sm font-semibold">
+              {activeSprints.length === 0
+                ? "Aktif sprint yok"
+                : `${activeSprints.length} aktif sprint`}
+            </p>
+          </Link>
         </div>
       </section>
 
@@ -62,7 +74,7 @@ export default function DashboardPage() {
             key={metric.title}
             title={metric.title}
             value={String(counts[index])}
-            change={`${totals[index] ? Math.round(counts[index] / totals[index] * 100) : 0}%`}
+            change={`${totals[index] ? Math.round((counts[index] / totals[index]) * 100) : 0}%`}
             description="Mevcut toplam içindeki pay"
             icon={metric.icon}
             delay={index * 0.05}
